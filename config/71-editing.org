@@ -319,12 +319,18 @@ This package can be used to tie related commands into a family of short bindings
     ("p" align-parameters "parameters" :color blue))
 
   (defun nl/copy-buffer-file-name ()
-    "Copy the current buffer file name to the kill ring and clipboard."
+    "Copy the current file path to the kill ring and clipboard.
+In Dired, copy the path of the file at point, or the directory when
+point is not on a file."
     (interactive)
-    (unless buffer-file-name
-      (user-error "Current buffer is not visiting a file"))
-    (kill-new buffer-file-name)
-    (message "Copied file name: %s" buffer-file-name))
+    (let ((path (if (derived-mode-p 'dired-mode)
+                    (or (dired-get-filename nil t)
+                        (expand-file-name (dired-current-directory)))
+                  buffer-file-name)))
+      (unless path
+        (user-error "Current buffer is not visiting a file"))
+      (kill-new path)
+      (message "Copied file name: %s" path)))
 
   (defun nl/current-buffer-folder ()
     "Return the folder associated with the current buffer."
