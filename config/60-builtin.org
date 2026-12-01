@@ -66,7 +66,7 @@ Hyprland first.
 #+begin_src emacs-lisp
 (use-package browse-url
   :ensure nil
-  :defer t
+  :commands (browse-url-file-url browse-url-chrome)
   :preface
   (defun nl/hyprland-recent-chrome-window ()
     "Return the address of the Chrome window focused most recently, or nil.
